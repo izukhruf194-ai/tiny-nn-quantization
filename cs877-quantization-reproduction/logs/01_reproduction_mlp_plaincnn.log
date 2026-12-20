@@ -1,0 +1,235 @@
+Notebook: Copy of Untitled2.ipynb
+Last saved in Google Drive: 25 Nov 2026, 07:40:30 PM (Asia/Karachi)
+Log extracted: 01 Dec 2026, 02:56:44 PM
+======================================================================
+
+--- cell 1: from google.colab import drive
+Mounted at /content/drive
+
+--- cell 2: import numpy as np, pandas as pd, torch, torch.nn as nn, torch.nn.functional as 
+device: cuda
+
+--- cell 3: import os
+unseen-label test rows excluded: 3750 | classes: 23
+parameters: 2663
+
+--- cell 4: import torchvision
+parameters: 3154
+
+--- cell 5: import torchaudio, soundfile as sf
+100%|██████████| 2.26G/2.26G [01:58<00:00, 20.4MB/s]
+(30769, 1, 40, 101) (3703, 1, 40, 101) (4074, 1, 40, 101)
+parameters: 2698
+
+--- cell 6: for tag, mk, d in [("nsl", make_nsl, data_n), ("cifar", make_cifar, data_c), ("s
+nsl seconds per epoch: 2.7
+cifar seconds per epoch: 4.3
+speech seconds per epoch: 1.4
+
+--- cell 7: df_n = experiment(make_nsl, data_n, "nsl", seeds=5, epochs=30)
+nsl QAT 32-bit 0 0.9916 0.8539
+nsl QAT 32-bit 1 0.9917 0.8595
+nsl QAT 32-bit 2 0.9906 0.8556
+nsl QAT 32-bit 3 0.9891 0.8478
+nsl QAT 32-bit 4 0.9919 0.8503
+nsl QAT 8-bit (w8,a8) 0 0.9921 0.8536
+nsl QAT 8-bit (w8,a8) 1 0.9908 0.8522
+nsl QAT 8-bit (w8,a8) 2 0.9912 0.8552
+nsl QAT 8-bit (w8,a8) 3 0.9899 0.8534
+nsl QAT 8-bit (w8,a8) 4 0.9911 0.8525
+nsl QAT 4-bit w + 8-bit act 0 0.9786 0.8544
+nsl QAT 4-bit w + 8-bit act 1 0.9862 0.8517
+nsl QAT 4-bit w + 8-bit act 2 0.9857 0.8545
+nsl QAT 4-bit w + 8-bit act 3 0.9799 0.847
+nsl QAT 4-bit w + 8-bit act 4 0.9832 0.8551
+nsl KD 8-bit (w8,a8) 0 0.9908 0.8536
+nsl KD 8-bit (w8,a8) 1 0.9899 0.8524
+nsl KD 8-bit (w8,a8) 2 0.9889 0.8523
+nsl KD 8-bit (w8,a8) 3 0.988 0.8486
+nsl KD 8-bit (w8,a8) 4 0.99 0.852
+nsl KD 4-bit w + 8-bit act 0 0.9781 0.8518
+nsl KD 4-bit w + 8-bit act 1 0.9844 0.8515
+nsl KD 4-bit w + 8-bit act 2 0.9813 0.8479
+nsl KD 4-bit w + 8-bit act 3 0.9785 0.829
+nsl KD 4-bit w + 8-bit act 4 0.9827 0.8664
+                              median       min       max
+method config                                           
+KD     4-bit w + 8-bit act  0.851495  0.829041  0.866394
+       8-bit (w8,a8)        0.852293  0.848569  0.853570
+QAT    32-bit               0.853943  0.847824  0.859530
+       4-bit w + 8-bit act  0.854368  0.847026  0.855060
+       8-bit (w8,a8)        0.853411  0.852240  0.855167
+
+--- cell 8: df_c = experiment(make_cifar, data_c, "cifar", seeds=3, epochs=30)
+ERROR NameError: name 'experiment' is not defined
+
+--- cell 9: df_s = experiment(make_speech, data_s, "speech", seeds=3, epochs=30)
+speech QAT 32-bit 0 0.7834 0.782
+speech QAT 32-bit 1 0.8099 0.8049
+speech QAT 32-bit 2 0.805 0.7744
+speech QAT 8-bit (w8,a8) 0 0.8061 0.8002
+speech QAT 8-bit (w8,a8) 1 0.7948 0.7793
+speech QAT 8-bit (w8,a8) 2 0.7969 0.782
+speech QAT 4-bit w + 8-bit act 0 0.5331 0.5187
+speech QAT 4-bit w + 8-bit act 1 0.6106 0.606
+speech QAT 4-bit w + 8-bit act 2 0.5493 0.5486
+speech KD 8-bit (w8,a8) 0 0.8012 0.7911
+speech KD 8-bit (w8,a8) 1 0.7923 0.7801
+speech KD 8-bit (w8,a8) 2 0.7823 0.7668
+speech KD 4-bit w + 8-bit act 0 0.5803 0.5781
+speech KD 4-bit w + 8-bit act 1 0.4448 0.4499
+speech KD 4-bit w + 8-bit act 2 0.475 0.4828
+                              median       min       max
+method config                                           
+KD     4-bit w + 8-bit act  0.482818  0.449926  0.578056
+       8-bit (w8,a8)        0.780069  0.766814  0.791114
+QAT    32-bit               0.782032  0.774423  0.804860
+       4-bit w + 8-bit act  0.548601  0.518655  0.606038
+       8-bit (w8,a8)        0.782032  0.779332  0.800196
+
+--- cell 10: allr = pd.concat([pd.read_csv(f"results_{t}.csv").assign(dataset=t) for t in ["n
+config          32-bit  4-bit w + 8-bit act  8-bit (w8,a8)
+dataset method                                            
+cifar   KD         NaN               0.4812         0.6131
+        QAT     0.6168               0.5642         0.6123
+nsl     KD         NaN               0.8515         0.8523
+        QAT     0.8539               0.8544         0.8534
+speech  KD         NaN               0.4828         0.7801
+        QAT     0.7820               0.5486         0.7820
+nsl memory kB (32 / 8 / 4): [10.65, 2.95, 1.66]
+cifar memory kB (32 / 8 / 4): [12.62, 3.51, 1.99]
+speech memory kB (32 / 8 / 4): [10.79, 3.03, 1.74]
+
+--- cell 11: from google.colab import files
+Downloading summary_all.csv...
+<IPython.core.display.Javascript object><IPython.core.display.Javascript object>Downloading results_nsl.csv...
+<IPython.core.display.Javascript object><IPython.core.display.Javascript object>Downloading results_cifar.csv...
+<IPython.core.display.Javascript object><IPython.core.display.Javascript object>Downloading results_speech.csv...
+<IPython.core.display.Javascript object><IPython.core.display.Javascript object>
+
+--- cell 12: import matplotlib.pyplot as plt
+<Figure size 1800x500 with 3 Axes>Saved trade-off plot as 'quantization_tradeoffs.png'
+
+--- cell 13: import matplotlib.pyplot as plt
+Error: The file results_diag.csv could not be found. Please make sure cell 7nRQRFS_Os8R runs successfully first.
+
+--- cell 14: diag = {"w4 only": (4, None), "a4 only": (None, 4), "w4 + a8": (4, 8)}
+ERROR NameError: name 'make_cifar' is not defined
+
+--- cell 19: import os, time, numpy as np, pandas as pd, torch, torch.nn as nn, torch.nn.func
+files: ['KDDTest.parquet', 'KDDTrain.parquet']
+unseen-label test rows excluded: 3750 | classes: 23
+parameters: 2663
+
+--- cell 20: t = time.time(); _ = fit(None, None, 0, epochs=1); print("seconds per epoch (CPU
+seconds per epoch (CPU): 2.4
+
+--- cell 21: SETUPS = {"32-bit": (None, None), "8-bit (w8,a8)": (8, 8), "4-bit w + 8-bit act"
+32-bit 0 {'acc': 0.8552, 'macro_f1': 0.4899, 'macro_recall': 0.5254}
+32-bit 1 {'acc': 0.86, 'macro_f1': 0.5203, 'macro_recall': 0.567}
+32-bit 2 {'acc': 0.8548, 'macro_f1': 0.5119, 'macro_recall': 0.5502}
+32-bit 3 {'acc': 0.856, 'macro_f1': 0.5006, 'macro_recall': 0.549}
+32-bit 4 {'acc': 0.8536, 'macro_f1': 0.5253, 'macro_recall': 0.5529}
+8-bit (w8,a8) 0 {'acc': 0.8529, 'macro_f1': 0.4539, 'macro_recall': 0.4984}
+8-bit (w8,a8) 1 {'acc': 0.8553, 'macro_f1': 0.504, 'macro_recall': 0.558}
+8-bit (w8,a8) 2 {'acc': 0.8551, 'macro_f1': 0.5734, 'macro_recall': 0.6016}
+8-bit (w8,a8) 3 {'acc': 0.8566, 'macro_f1': 0.495, 'macro_recall': 0.5543}
+8-bit (w8,a8) 4 {'acc': 0.856, 'macro_f1': 0.4696, 'macro_recall': 0.5295}
+4-bit w + 8-bit act 0 {'acc': 0.8476, 'macro_f1': 0.3925, 'macro_recall': 0.4331}
+4-bit w + 8-bit act 1 {'acc': 0.8509, 'macro_f1': 0.4, 'macro_recall': 0.4388}
+4-bit w + 8-bit act 2 {'acc': 0.848, 'macro_f1': 0.4091, 'macro_recall': 0.4472}
+4-bit w + 8-bit act 3 {'acc': 0.8593, 'macro_f1': 0.4452, 'macro_recall': 0.4866}
+4-bit w + 8-bit act 4 {'acc': 0.8501, 'macro_f1': 0.4227, 'macro_recall': 0.4831}
+                        acc                 macro_f1                  \
+                     median     min     max   median     min     max   
+config                                                                 
+32-bit               0.8552  0.8536  0.8600   0.5119  0.4899  0.5253   
+4-bit w + 8-bit act  0.8501  0.8476  0.8593   0.4091  0.3925  0.4452   
+8-bit (w8,a8)        0.8553  0.8529  0.8566   0.4950  0.4539  0.5734   
+
+                    macro_recall                  
+                          median     min     max  
+config                                            
+32-bit                    0.5502  0.5254  0.5670  
+4-bit w + 8-bit act       0.4472  0.4331  0.4866  
+8-bit (w8,a8)             0.5543  0.4984  0.6016
+
+--- cell 22: cnt = np.bincount(yte, minlength=n_classes)
+          class  test_rows  32-bit recall  8-bit (w8,a8) recall  4-bit w + 8-bit act recall
+         normal       9711          0.978                 0.978                       0.978
+        neptune       4657          0.991                 0.994                       0.993
+   guess_passwd       1231          0.000                 0.002                       0.001
+    warezmaster        944          0.000                 0.000                       0.000
+          satan        735          0.732                 0.728                       0.646
+          smurf        665          0.997                 0.962                       0.979
+           back        359          0.947                 0.864                       0.808
+      portsweep        157          0.924                 0.930                       0.841
+        ipsweep        141          0.986                 0.972                       0.986
+           nmap         73          1.000                 0.986                       0.986
+            pod         41          0.878                 0.951                       0.878
+buffer_overflow         20          0.600                 0.600                       0.000
+       multihop         18          0.000                 0.000                       0.000
+        rootkit         13          0.000                 0.000                       0.000
+       teardrop         12          1.000                 1.000                       1.000
+           land          7          0.000                 0.000                       0.000
+      ftp_write          3          0.000                 0.000                       0.000
+           perl          2          0.500                 0.000                       0.000
+     loadmodule          2          0.000                 0.000                       0.000
+            phf          2          0.500                 0.500                       0.000
+           imap          1          0.000                 0.000                       0.000
+
+--- cell 23: import pandas as pd, matplotlib.pyplot as plt
+/tmp/ipykernel_2589/3422388547.py:7: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  a.boxplot(data, labels=["32-bit", "8-bit", "4-bit w"]); a.set_title(title + " (5 seeds)"); a.grid(alpha=0.4)
+/tmp/ipykernel_2589/3422388547.py:7: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  a.boxplot(data, labels=["32-bit", "8-bit", "4-bit w"]); a.set_title(title + " (5 seeds)"); a.grid(alpha=0.4)
+<Figure size 1100x400 with 2 Axes>
+
+--- cell 24: cw = torch.tensor(1.0 / np.sqrt(np.bincount(ya, minlength=n_classes).clip(min=1)
+                        acc                 macro_f1                
+                     median     min     max   median     min     max
+config                                                              
+32-bit               0.8498  0.8441  0.8555   0.5293  0.5044  0.5634
+4-bit w + 8-bit act  0.8469  0.8459  0.8664   0.5111  0.4851  0.5266
+8-bit (w8,a8)        0.8458  0.8400  0.8507   0.5295  0.5106  0.5720
+
+--- cell 25: import pandas as pd, matplotlib.pyplot as plt
+<Figure size 1200x450 with 2 Axes>
+
+--- cell 26: rows = []
+                 test_rows  32-bit (weighted)  8-bit (w8,a8) (weighted)  4-bit w + 8-bit act (weighted)
+normal                9711              0.972                     0.966                           0.970
+neptune               4657              0.991                     0.986                           0.994
+guess_passwd          1231              0.000                     0.000                           0.000
+warezmaster            944              0.020                     0.032                           0.000
+satan                  735              0.771                     0.626                           0.619
+smurf                  665              0.988                     0.986                           0.973
+back                   359              0.983                     0.981                           0.986
+portsweep              157              0.930                     0.924                           0.885
+ipsweep                141              0.986                     0.972                           0.972
+nmap                    73              0.986                     0.986                           0.986
+pod                     41              0.951                     0.951                           0.756
+buffer_overflow         20              0.500                     0.600                           0.050
+multihop                18              0.000                     0.000                           0.000
+rootkit                 13              0.000                     0.000                           0.000
+teardrop                12              1.000                     1.000                           1.000
+land                     7              1.000                     1.000                           1.000
+ftp_write                3              0.667                     0.667                           0.667
+perl                     2              0.500                     0.500                           0.500
+loadmodule               2              1.000                     1.000                           0.000
+phf                      2              0.500                     0.500                           0.500
+imap                     1              0.000                     0.000                           0.000
+
+--- cell 27: big = [i for i in present if cnt[i] >= 40]
+              test_rows  plain 32-bit  plain 4-bit w + 8-bit act  weighted 32-bit  weighted 4-bit w + 8-bit act
+back                359         0.960                      0.907            0.984                         0.976
+guess_passwd       1231         0.007                      0.017            0.002                         0.079
+ipsweep             141         0.983                      0.977            0.983                         0.976
+neptune            4657         0.994                      0.994            0.992                         0.994
+nmap                 73         0.995                      0.989            0.992                         0.989
+normal             9711         0.977                      0.975            0.968                         0.962
+pod                  41         0.868                      0.844            0.946                         0.912
+portsweep           157         0.946                      0.915            0.939                         0.929
+satan               735         0.731                      0.675            0.679                         0.674
+smurf               665         0.984                      0.982            0.984                         0.976
+warezmaster         944         0.000                      0.000            0.015                         0.010

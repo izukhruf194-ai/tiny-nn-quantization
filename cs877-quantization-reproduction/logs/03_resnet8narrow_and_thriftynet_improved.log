@@ -1,0 +1,100 @@
+Notebook: today_runs.ipynb
+Last saved in Google Drive: 29 Nov 2026, 11:22:40 AM (Asia/Karachi)
+Log extracted: 01 Dec 2026, 02:56:44 PM
+======================================================================
+
+--- cell 1: from google.colab import drive; drive.mount('/content/drive')
+Mounted at /content/drive
+
+--- cell 2: # Needs mel, wid, words from your speech cell. Unknown = other words; silence = 
+100%|██████████| 2.26G/2.26G [00:18<00:00, 130MB/s]
+(36921, 1, 40, 101) (4443, 1, 40, 101) (4888, 1, 40, 101) [3228 3130 2948 3134 3037 3019 3086 2970 3111 3106 3076 3076]
+
+--- cell 3: np.savez(f'{DRIVE}/speech12.npz', S_tr=S_tr.astype('float16'), sy_tr=sy_tr, S_v=
+saved 356 MB
+
+--- cell 4: from google.colab import drive; drive.mount('/content/drive')
+Mounted at /content/drive
+GPU: Tesla T4
+
+--- cell 5: import numpy as np, pandas as pd, torch, torch.nn as nn, torch.nn.functional as 
+device: cuda
+
+--- cell 6: import torchvision
+100%|██████████| 170M/170M [00:28<00:00, 6.05MB/s]
+parameters: 3154
+
+--- cell 8: # One shared conv (depthwise 3x3 + pointwise 1x1) used T times. Per iteration t:
+ThriftyNet parameters: 2914
+
+--- cell 9: # conv0 -> ReLU -> avg-pool, then 6 convs (3x3, no bias) with a residual add eve
+ResNet-8-Narrow parameters: 2805
+
+--- cell 10: import shutil
+(36921, 1, 40, 101) (4443, 1, 40, 101) (4888, 1, 40, 101) [3228 3130 2948 3134 3037 3019 3086 2970 3111 3106 3076 3076]
+
+--- cell 11: df_sr = experiment(make_resnet8n, data_s12, 'speech_res8n', seeds=3, epochs=30)
+speech_res8n QAT 32-bit 0 0.8314 0.8306
+speech_res8n QAT 32-bit 1 0.8571 0.8515
+speech_res8n QAT 32-bit 2 0.8744 0.8623
+speech_res8n QAT 8-bit (w8,a8) 0 0.8485 0.8427
+speech_res8n QAT 8-bit (w8,a8) 1 0.8395 0.8337
+speech_res8n QAT 8-bit (w8,a8) 2 0.837 0.8402
+speech_res8n QAT 4-bit w + 8-bit act 0 0.7344 0.7361
+speech_res8n QAT 4-bit w + 8-bit act 1 0.6752 0.6778
+speech_res8n QAT 4-bit w + 8-bit act 2 0.7502 0.7549
+speech_res8n KD 8-bit (w8,a8) 0 0.8179 0.8026
+speech_res8n KD 8-bit (w8,a8) 1 0.8296 0.8245
+speech_res8n KD 8-bit (w8,a8) 2 0.8211 0.7964
+speech_res8n KD 4-bit w + 8-bit act 0 0.7286 0.7207
+speech_res8n KD 4-bit w + 8-bit act 1 0.5354 0.5595
+speech_res8n KD 4-bit w + 8-bit act 2 0.7666 0.7557
+                              median       min       max
+method config                                           
+KD     4-bit w + 8-bit act  0.720745  0.559534  0.755728
+       8-bit (w8,a8)        0.802578  0.796440  0.824468
+QAT    32-bit               0.851473  0.830606  0.862316
+       4-bit w + 8-bit act  0.736088  0.677782  0.754910
+       8-bit (w8,a8)        0.840221  0.833674  0.842676
+copied to Drive
+ResNet-8-Narrow memory kB (32 / 8 / 4): [11.22, 2.84, 1.44]
+
+--- cell 14: P = f'{DRIVE}/thrifty_t32.pt'
+trained and saved t32
+32-bit improved: val 0.7622 test 0.757
+
+--- cell 15: rows = [{'config': '32-bit', 'variant': 'aug + 100 ep SGD cosine', 'val': round(
+{'config': '8-bit', 'variant': 'per-tensor, warm start 30 ep', 'val': 0.7578, 'test': 0.7533}
+{'config': '4-bit w', 'variant': 'per-channel, warm start 30 ep', 'val': 0.6932, 'test': 0.6919}
+{'config': '4-bit w', 'variant': 'per-channel + KD a=0.9, warm start 30 ep', 'val': 0.6552, 'test': 0.661}
+    config                                   variant     val    test
+0   32-bit                   aug + 100 ep SGD cosine  0.7622  0.7570
+1    8-bit              per-tensor, warm start 30 ep  0.7578  0.7533
+2  4-bit w             per-channel, warm start 30 ep  0.6932  0.6919
+3  4-bit w  per-channel + KD a=0.9, warm start 30 ep  0.6552  0.6610
+
+--- cell 16: from google.colab import files
+method,config,seed,val_acc,test_acc
+QAT,32-bit,0,0.8314202115687599,0.8306055646481179
+QAT,32-bit,1,0.8570785505289219,0.8514729950900164
+QAT,32-bit,2,0.8744091829844699,0.862315875613748
+QAT,"8-bit (w8,a8)",0,0.8485257708755346,0.8426759410801964
+QAT,"8-bit (w8,a8)",1,0.8395228449246005,0.8336743044189853
+QAT,"8-bit (w8,a8)",2,0.8370470402880936,0.8402209492635024
+QAT,4-bit w + 8-bit act,0,0.7344136844474454,0.736088379705401
+QAT,4-bit w + 8-bit act,1,0.675219446320054,0.6777823240589198
+QAT,4-bit w + 8-bit act,2,0.75016880486158,0.7549099836333879
+KD,"8-bit (w8,a8)",0,0.8179158226423587,0.8025777414075287
+KD,"8-bit (w8,a8)",1,0.829619626378573,0.824468085106383
+KD,"8-bit (w8,a8)",2,0.8210668467251857,0.7964402618657938
+KD,4-bit w + 8-bit act,0,0.7285617825793382,0.7207446808510638
+KD,4-bit w + 8-bit act,1,0.5354490209318028,0.5595335515548282
+KD,4-bit w + 8-bit act,2,0.7665991447220346,0.7557283142389526
+
+<IPython.core.display.Javascript object><IPython.core.display.Javascript object>config,variant,val,test
+32-bit,aug + 100 ep SGD cosine,0.7622,0.757
+8-bit,"per-tensor, warm start 30 ep",0.7578,0.7533
+4-bit w,"per-channel, warm start 30 ep",0.6932,0.6919
+4-bit w,"per-channel + KD a=0.9, warm start 30 ep",0.6552,0.661
+
+<IPython.core.display.Javascript object><IPython.core.display.Javascript object>Also in Drive: ['speech12.npz', 'results_speech_res8n.csv', 'thrifty_t32.pt', 'results_thrifty_improved_v2.csv']

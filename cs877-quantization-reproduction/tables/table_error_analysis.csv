@@ -1,0 +1,4 @@
+model (seed 0),rare-9 rows,rare-9 correct,rare-9 -> normal,normal recall %,normal -> attack (false alarms),satan -> normal,warezmaster -> warezclient (outside test labels)
+"32-bit, plain",68,14,39,97.8,211,190,255
+"4-bit, plain, per-tensor",68,0,62,97.6,233,161,244
+"4-bit, weighted, per-channel",68,22,26,95.8,412,273,295

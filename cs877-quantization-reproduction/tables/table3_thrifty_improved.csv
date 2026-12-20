@@ -1,0 +1,5 @@
+config,variant,seeds,test_mean,test_std,val_mean
+32-bit,aug + 100 ep SGD cosine,3,75.59,0.4,76.02
+8-bit,"per-tensor, warm start 30 ep",3,74.97,0.47,75.59
+4-bit w,"per-channel, warm start 30 ep",3,70.79,1.56,71.03
+4-bit w,"per-tensor, warm start 30 ep",3,62.41,4.02,62.49

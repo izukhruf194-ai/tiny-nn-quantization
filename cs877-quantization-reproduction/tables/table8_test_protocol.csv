@@ -1,0 +1,4 @@
+precision,acc_known,acc_full_strict,binary_acc_full,unseen_flagged
+32-bit,85.6 ± 0.2,71.3 ± 0.2,78.2 ± 0.6,31.6 ± 1.8
+8-bit,85.6 ± 0.3,71.3 ± 0.2,78.6 ± 0.6,32.7 ± 2.9
+4-bit w,85.5 ± 0.9,71.3 ± 0.8,77.5 ± 0.9,27.7 ± 3.0

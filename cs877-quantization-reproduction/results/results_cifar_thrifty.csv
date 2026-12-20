@@ -1,0 +1,16 @@
+method,config,seed,val_acc,test_acc
+QAT,32-bit,0,0.6612,0.6567
+QAT,32-bit,1,0.6746,0.6757
+QAT,32-bit,2,0.6846,0.6806
+QAT,"8-bit (w8,a8)",0,0.6586,0.6595
+QAT,"8-bit (w8,a8)",1,0.6632,0.6606
+QAT,"8-bit (w8,a8)",2,0.686,0.6877
+QAT,4-bit w + 8-bit act,0,0.5752,0.5782
+QAT,4-bit w + 8-bit act,1,0.558,0.5521
+QAT,4-bit w + 8-bit act,2,0.5626,0.5709
+KD,"8-bit (w8,a8)",0,0.6548,0.6546
+KD,"8-bit (w8,a8)",1,0.6676,0.6716
+KD,"8-bit (w8,a8)",2,0.675,0.6706
+KD,4-bit w + 8-bit act,0,0.5498,0.5414
+KD,4-bit w + 8-bit act,1,0.5772,0.5777
+KD,4-bit w + 8-bit act,2,0.5652,0.5596

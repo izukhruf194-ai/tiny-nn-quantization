@@ -1,0 +1,13 @@
+Result files in My Drive/cs877_results (listed 01 Dec 2026, 02:56:44 PM)
+======================================================================
+01 Dec 2026, 08:57:50 AM   fig_bit_sweep.png
+01 Dec 2026, 08:57:58 AM   per_class_recall_by_bits.csv
+30 Nov 2026, 11:18:33 PM   results_bit_sweep.csv
+29 Nov 2026, 10:39:16 AM   results_speech_res8n.csv
+30 Nov 2026, 09:41:32 AM   results_speech_res8n_pc.csv
+30 Nov 2026, 09:21:42 PM   results_thrifty_improved_3seeds.csv
+29 Nov 2026, 11:20:52 AM   results_thrifty_improved_v2.csv
+29 Nov 2026, 10:19:17 AM   speech12.npz
+29 Nov 2026, 10:49:19 AM   thrifty_t32.pt
+30 Nov 2026, 09:51:40 AM   thrifty_t32_seed1.pt
+30 Nov 2026, 10:08:45 AM   thrifty_t32_seed2.pt

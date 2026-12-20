@@ -1,0 +1,13 @@
+dataset,precision,paired_change_pp,seeds
+NSL-KDD,8-bit,-0.0 ± 0.5,5
+NSL-KDD,4-bit w,-0.1 ± 0.5,5
+NSL-KDD,8-bit (KD minus QAT),-0.2 ± 0.2,5
+NSL-KDD,4-bit w (KD minus QAT),-0.3 ± 1.1,5
+CIFAR-10,8-bit,-0.2 ± 1.2,3
+CIFAR-10,4-bit w,-10.4 ± 2.3,3
+CIFAR-10,8-bit (KD minus QAT),-0.4 ± 1.4,3
+CIFAR-10,4-bit w (KD minus QAT),-0.8 ± 3.1,3
+Speech Commands,8-bit,-0.9 ± 1.9,3
+Speech Commands,4-bit w,-12.5 ± 4.2,3
+Speech Commands,8-bit (KD minus QAT),-3.1 ± 1.9,3
+Speech Commands,4-bit w (KD minus QAT),-4.4 ± 6.5,3

@@ -1,0 +1,4 @@
+dataset,model,params,MACs_per_input,train_s_per_epoch,train_device,mem_kB_32,mem_kB_8,mem_kB_4
+NSL-KDD,3x24 MLP,2663,2568,1.8,Colab T4 GPU,10.65,2.66,1.33
+CIFAR-10,ThriftyNet,2914,4865444,9.9,Kaggle/Colab GPU,11.66,2.91,1.46
+Speech Commands,ResNet-8-Narrow,2805,1114554,1.6,Kaggle/Colab GPU,11.22,2.8,1.4

@@ -1,0 +1,25 @@
+bits,method,scale,seeds,acc,macro_f1
+8,focal,per-channel,5,85.3 ± 0.2,49.9 ± 4.5
+8,oversample,per-channel,5,83.6 ± 0.8,49.3 ± 1.3
+8,plain,per-channel,5,85.6 ± 0.4,50.4 ± 3.9
+8,weighted,per-channel,5,85.0 ± 0.4,52.7 ± 2.4
+8,focal,per-tensor,5,85.1 ± 0.2,49.5 ± 4.1
+8,oversample,per-tensor,5,83.1 ± 0.9,49.4 ± 1.5
+8,plain,per-tensor,5,85.5 ± 0.1,49.9 ± 4.6
+8,weighted,per-tensor,5,84.6 ± 0.5,53.3 ± 2.4
+4,focal,per-channel,5,85.2 ± 0.2,45.4 ± 3.7
+4,oversample,per-channel,5,81.9 ± 3.6,49.3 ± 1.6
+4,plain,per-channel,5,85.2 ± 0.2,47.2 ± 2.0
+4,weighted,per-channel,5,85.0 ± 0.6,52.4 ± 1.8
+4,focal,per-tensor,5,84.7 ± 0.3,42.5 ± 2.0
+4,oversample,per-tensor,5,80.0 ± 2.5,47.9 ± 2.8
+4,plain,per-tensor,5,85.1 ± 0.5,41.4 ± 2.1
+4,weighted,per-tensor,5,85.1 ± 0.9,50.8 ± 1.5
+3,focal,per-channel,5,85.0 ± 0.5,41.7 ± 1.5
+3,oversample,per-channel,5,79.1 ± 4.9,44.1 ± 6.4
+3,plain,per-channel,5,84.9 ± 0.8,42.6 ± 2.1
+3,weighted,per-channel,5,85.2 ± 0.8,48.8 ± 3.7
+3,focal,per-tensor,5,84.4 ± 0.8,38.1 ± 1.8
+3,oversample,per-tensor,5,62.0 ± 17.5,35.4 ± 4.9
+3,plain,per-tensor,5,84.5 ± 0.5,38.0 ± 1.7
+3,weighted,per-tensor,5,83.9 ± 1.8,41.1 ± 4.0

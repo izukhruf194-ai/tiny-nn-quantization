@@ -1,0 +1,7 @@
+model,precision,latency_ms,params,memory_kB
+CIFAR-10 ThriftyNet,32-bit,5.439,2914,11.66
+CIFAR-10 ThriftyNet,8-bit,11.981,2914,5.16
+CIFAR-10 ThriftyNet,4-bit w,11.819,2914,4.08
+Speech ResNet-8-Narrow,32-bit,1.395,2805,11.22
+Speech ResNet-8-Narrow,8-bit,1.941,2805,2.84
+Speech ResNet-8-Narrow,4-bit w,1.864,2805,1.44

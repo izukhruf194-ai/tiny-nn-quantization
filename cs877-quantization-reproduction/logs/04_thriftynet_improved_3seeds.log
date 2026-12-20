@@ -1,0 +1,66 @@
+Notebook: gpu_29nov.ipynb
+Last saved in Google Drive: 30 Nov 2026, 11:15:14 PM (Asia/Karachi)
+Log extracted: 01 Dec 2026, 02:56:44 PM
+======================================================================
+
+--- cell 1: from google.colab import drive; drive.mount('/content/drive')
+Mounted at /content/drive
+GPU: Tesla T4
+
+--- cell 2: import numpy as np, pandas as pd, torch, torch.nn as nn, torch.nn.functional as 
+device: cuda
+
+--- cell 3: import torchvision
+parameters: 3154
+
+--- cell 5: # One shared conv (depthwise 3x3 + pointwise 1x1) used T times. Per iteration t:
+ERROR NameError: name 'nn' is not defined
+
+--- cell 6: # conv0 -> ReLU -> avg-pool, then 6 convs (3x3, no bias) with a residual add eve
+ResNet-8-Narrow parameters: 2805
+
+--- cell 7: import shutil
+(36921, 1, 40, 101) (4443, 1, 40, 101) (4888, 1, 40, 101) [3228 3130 2948 3134 3037 3019 3086 2970 3111 3106 3076 3076]
+
+--- cell 9: def fq_pc(w, bits):
+ResNet-8-Narrow per-channel parameters: 2805
+
+--- cell 10: import shutil
+skip 8-bit (w8,a8) 0
+skip 8-bit (w8,a8) 1
+skip 8-bit (w8,a8) 2
+skip 4-bit w + 8-bit act 0
+skip 4-bit w + 8-bit act 1
+skip 4-bit w + 8-bit act 2
+                       median       min       max
+config                                           
+4-bit w + 8-bit act  0.771890  0.674714  0.775368
+8-bit (w8,a8)        0.839403  0.812193  0.844313
+
+--- cell 11: OUT2 = "results_thrifty_improved_3seeds.csv"
+loaded teacher, seed 1
+skip 8-bit 1
+skip 4-bit w 1
+loaded teacher, seed 2
+{'config': '8-bit', 'variant': 'per-tensor, warm start 30 ep', 'seed': 2, 'val': 0.7522, 'test': 0.7443}
+{'config': '4-bit w', 'variant': 'per-channel, warm start 30 ep', 'seed': 2, 'val': 0.7168, 'test': 0.7088}
+         median     min     max
+config                         
+32-bit   0.7570  0.7515  0.7592
+4-bit w  0.7088  0.6919  0.7230
+8-bit    0.7514  0.7443  0.7533
+
+--- cell 12: from google.colab import files
+===== results_thrifty_improved_3seeds.csv
+config,variant,seed,val,test
+32-bit,aug + 100 ep SGD cosine,0,0.7622,0.757
+8-bit,"per-tensor, warm start 30 ep",0,0.7578,0.7533
+4-bit w,"per-channel, warm start 30 ep",0,0.6932,0.6919
+32-bit,aug + 100 ep SGD cosine,1,0.7628,0.7592
+8-bit,"per-tensor, warm start 30 ep",1,0.7576,0.7514
+4-bit w,"per-channel, warm start 30 ep",1,0.721,0.723
+32-bit,aug + 100 ep SGD cosine,2,0.7556,0.7515
+8-bit,"per-tensor, warm start 30 ep",2,0.7522,0.7443
+4-bit w,"per-channel, warm start 30 ep",2,0.7168,0.7088
+
+<IPython.core.display.Javascript object><IPython.core.display.Javascript object>

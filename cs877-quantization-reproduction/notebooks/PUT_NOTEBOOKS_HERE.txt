@@ -1,0 +1,9 @@
+Put your own notebooks here, downloaded from Google Drive > Colab Notebooks
+(File > Download > Download .ipynb), so they include their outputs. Rename them:
+  Copy of Untitled2          -> 01_reproduction_mlp_plaincnn.ipynb
+  Untitled2_clean            -> 01b_nsl_macro_f1_rerun.ipynb
+  paper_models_colab_kaggle  -> 02_thriftynet_reproduction.ipynb
+  today_runs                 -> 03_resnet8narrow_and_thriftynet_improved.ipynb
+  gpu_29nov                  -> 04_thriftynet_improved_3seeds.ipynb
+  novelty_cpu_1dec           -> 05_novelty_bit_sweep.ipynb
+Then delete this file.

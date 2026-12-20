@@ -1,0 +1,7 @@
+dataset,method,32-bit,4-bit w + 8-bit act,"8-bit (w8,a8)"
+cifar,KD,,0.5194,0.605
+cifar,QAT,0.6185,0.5645,0.6048
+nsl,KD,,0.8515,0.8523
+nsl,QAT,0.8539,0.8544,0.8534
+speech,KD,,0.5265,0.7381
+speech,QAT,0.7904,0.6804,0.7914

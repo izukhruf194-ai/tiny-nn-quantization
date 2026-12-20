@@ -1,0 +1,13 @@
+config,variant,seed,val,test
+32-bit,aug + 100 ep SGD cosine,0,0.7622,0.757
+8-bit,"per-tensor, warm start 30 ep",0,0.7578,0.7533
+4-bit w,"per-channel, warm start 30 ep",0,0.6932,0.6919
+32-bit,aug + 100 ep SGD cosine,1,0.7628,0.7592
+8-bit,"per-tensor, warm start 30 ep",1,0.7576,0.7514
+4-bit w,"per-channel, warm start 30 ep",1,0.721,0.723
+32-bit,aug + 100 ep SGD cosine,2,0.7556,0.7515
+8-bit,"per-tensor, warm start 30 ep",2,0.7522,0.7443
+4-bit w,"per-channel, warm start 30 ep",2,0.7168,0.7088
+4-bit w,"per-tensor, warm start 30 ep",0,0.5896,0.5825
+4-bit w,"per-tensor, warm start 30 ep",1,0.6172,0.6272
+4-bit w,"per-tensor, warm start 30 ep",2,0.668,0.6627

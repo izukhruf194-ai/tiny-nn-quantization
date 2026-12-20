@@ -1,0 +1,4 @@
+precision,params,MACs,memory_kB,latency_ms_cpu,train_s_per_epoch_cpu
+32-bit,2663,2568,10.65,0.0491,0.9
+8-bit,2663,2568,2.95,0.3772,0.9
+4-bit w,2663,2568,1.66,0.469,0.9

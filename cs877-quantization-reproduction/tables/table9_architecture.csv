@@ -1,0 +1,21 @@
+dataset,architecture,method,precision,test_acc
+CIFAR-10,plain CNN,QAT,32-bit,61.4 ± 1.5
+CIFAR-10,plain CNN,QAT,8-bit,61.1 ± 1.2
+CIFAR-10,plain CNN,QAT,4-bit w,56.5 ± 1.3
+CIFAR-10,plain CNN,KD,8-bit,60.6 ± 0.2
+CIFAR-10,plain CNN,KD,4-bit w,52.2 ± 3.6
+CIFAR-10,paper architecture,QAT,32-bit,67.1 ± 1.3
+CIFAR-10,paper architecture,QAT,8-bit,66.9 ± 1.6
+CIFAR-10,paper architecture,QAT,4-bit w,56.7 ± 1.3
+CIFAR-10,paper architecture,KD,8-bit,66.6 ± 1.0
+CIFAR-10,paper architecture,KD,4-bit w,56.0 ± 1.8
+Speech Commands,plain CNN,QAT,32-bit,78.8 ± 1.3
+Speech Commands,plain CNN,QAT,8-bit,78.6 ± 2.2
+Speech Commands,plain CNN,QAT,4-bit w,69.4 ± 2.7
+Speech Commands,plain CNN,KD,8-bit,75.3 ± 3.9
+Speech Commands,plain CNN,KD,4-bit w,48.8 ± 10.6
+Speech Commands,paper architecture,QAT,32-bit,84.8 ± 1.6
+Speech Commands,paper architecture,QAT,8-bit,83.9 ± 0.5
+Speech Commands,paper architecture,QAT,4-bit w,72.3 ± 4.0
+Speech Commands,paper architecture,KD,8-bit,80.8 ± 1.5
+Speech Commands,paper architecture,KD,4-bit w,67.9 ± 10.5

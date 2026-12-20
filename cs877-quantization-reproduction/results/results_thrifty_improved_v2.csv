@@ -1,0 +1,5 @@
+config,variant,val,test
+32-bit,aug + 100 ep SGD cosine,0.7622,0.757
+8-bit,"per-tensor, warm start 30 ep",0.7578,0.7533
+4-bit w,"per-channel, warm start 30 ep",0.6932,0.6919
+4-bit w,"per-channel + KD a=0.9, warm start 30 ep",0.6552,0.661

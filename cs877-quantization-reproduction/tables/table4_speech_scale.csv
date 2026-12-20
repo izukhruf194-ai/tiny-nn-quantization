@@ -1,0 +1,3 @@
+scale,seeds,test
+per-channel,5,72.0 ± 8.7
+per-tensor,5,73.7 ± 3.5

@@ -1,0 +1,72 @@
+Notebook: novelty_cpu_1dec.ipynb
+Last saved in Google Drive: 01 Dec 2026, 02:56:41 PM (Asia/Karachi)
+Log extracted: 01 Dec 2026, 02:56:44 PM
+======================================================================
+
+--- cell 1: from google.colab import drive; drive.mount("/content/drive")
+Mounted at /content/drive
+(125973, 38) (22544, 38)
+
+--- cell 2: feat_cols = [c for c in tr_df.columns if c not in ("class", "classnum")]
+classes: 23 | inputs: 36 | unseen test rows removed: 3750
+
+--- cell 3: class FakeQuant(torch.autograd.Function):
+parameters: 2663
+seconds per epoch: 9.6 → full grid ≈ 8.8 hours
+
+--- cell 4: import shutil
+                            acc  macro_f1
+bits loss     scale                      
+3    plain    per-channel  84.9      43.4
+              per-tensor   84.5      38.6
+     weighted per-channel  84.9      48.0
+              per-tensor   84.6      41.6
+4    plain    per-channel  85.2      47.7
+              per-tensor   85.0      40.9
+     weighted per-channel  84.9      52.5
+              per-tensor   84.7      51.1
+5    plain    per-channel  85.5      50.0
+              per-tensor   85.0      45.3
+     weighted per-channel  84.8      54.0
+              per-tensor   84.7      52.8
+6    plain    per-channel  85.5      51.5
+              per-tensor   85.1      46.6
+     weighted per-channel  84.9      52.2
+              per-tensor   84.3      53.9
+8    plain    per-channel  85.3      49.8
+              per-tensor   85.5      49.5
+     weighted per-channel  84.9      52.9
+              per-tensor   84.6      53.0
+32   plain    none         85.5      51.2
+     weighted none         85.0      52.9
+
+--- cell 5: import matplotlib.pyplot as plt
+<Figure size 1100x420 with 2 Axes>
+
+--- cell 6: rc = [c for c in res.columns if c.startswith("recall_")]
+bits             test_rows     3     4      5     6      8     32
+normal                9711  97.1  97.5   97.5  97.7   97.6   97.7
+neptune               4657  99.2  99.4   99.3  99.3   99.4   99.4
+guess_passwd          1231   0.0   1.7    0.3   0.2    0.6    0.7
+warezmaster            944   0.0   0.0    0.0   0.0    0.0    0.0
+satan                  735  66.2  67.5   67.7  65.7   75.3   73.1
+smurf                  665  96.5  98.2   97.3  97.4   97.8   98.4
+back                   359  88.5  90.7   89.7  93.6   92.1   96.0
+portsweep              157  87.3  91.5   93.5  94.4   94.5   94.6
+ipsweep                141  97.4  97.7   98.0  98.6   98.3   98.3
+nmap                    73  88.5  98.9   99.2  99.2   99.5   99.5
+pod                     41  83.4  84.4   87.3  91.7   90.2   86.8
+buffer_overflow         20   0.0   0.0   24.0  15.0   38.0   40.0
+multihop                18   0.0   0.0    0.0   0.0    0.0    0.0
+rootkit                 13   0.0   0.0    0.0   0.0    0.0    0.0
+teardrop                12  90.0  96.7  100.0  96.7  100.0  100.0
+land                     7   0.0  37.1   40.0  62.9   71.4   71.4
+ftp_write                3   0.0   0.0    0.0   0.0    6.7    6.7
+perl                     2   0.0   0.0   10.0  20.0   30.0   40.0
+loadmodule               2   0.0   0.0    0.0   0.0   10.0    0.0
+phf                      2   0.0   0.0   30.0  30.0   50.0   50.0
+imap                     1   0.0   0.0    0.0   0.0    0.0    0.0
+'/content/drive/My Drive/cs877_results/per_class_recall_by_bits.csv'
+
+--- cell 7: from google.colab import files
+<IPython.core.display.Javascript object><IPython.core.display.Javascript object><IPython.core.display.Javascript object><IPython.core.display.Javascript object>

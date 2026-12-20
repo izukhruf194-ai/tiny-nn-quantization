@@ -1,0 +1,75 @@
+Notebook: paper_models_colab_kaggle.ipynb
+Last saved in Google Drive: 28 Nov 2026, 03:10:36 PM (Asia/Karachi)
+Log extracted: 01 Dec 2026, 02:56:44 PM
+======================================================================
+
+--- cell 1: import os, torch
+Platform: Colab | folder: /content
+GPU: Tesla T4
+
+--- cell 2: import numpy as np, pandas as pd, torch, torch.nn as nn, torch.nn.functional as 
+device: cuda
+
+--- cell 3: import torchvision
+100%|██████████| 170M/170M [30:06<00:00, 94.4kB/s]
+parameters: 3154
+
+--- cell 4: import torchaudio, soundfile as sf
+100%|██████████| 2.26G/2.26G [01:59<00:00, 20.3MB/s]
+(30769, 1, 40, 101) (3703, 1, 40, 101) (4074, 1, 40, 101)
+parameters: 2698
+
+--- cell 7: # One shared conv (depthwise 3x3 + pointwise 1x1) used T times. Per iteration t:
+ThriftyNet parameters: 2914
+
+--- cell 8: # conv0 -> ReLU -> avg-pool, then 6 convs (3x3, no bias) with a residual add eve
+ResNet-8-Narrow parameters: 2805
+
+--- cell 9: # Needs mel, wid, words from your speech cell. Unknown = other words; silence = 
+(36921, 1, 40, 101) (4443, 1, 40, 101) (4888, 1, 40, 101) [3228 3130 2948 3134 3037 3019 3086 2970 3111 3106 3076 3076]
+
+--- cell 10: for tag, mk, d in [("thrifty", make_thrifty, data_c), ("res8n", make_resnet8n, d
+thrifty seconds per epoch: 9.9
+res8n seconds per epoch: 1.6
+
+--- cell 11: df_ct = experiment(make_thrifty, data_c, "cifar_thrifty", seeds=3, epochs=30)
+cifar_thrifty QAT 32-bit 0 0.6612 0.6567
+cifar_thrifty QAT 32-bit 1 0.6746 0.6757
+cifar_thrifty QAT 32-bit 2 0.6846 0.6806
+cifar_thrifty QAT 8-bit (w8,a8) 0 0.6586 0.6595
+cifar_thrifty QAT 8-bit (w8,a8) 1 0.6632 0.6606
+cifar_thrifty QAT 8-bit (w8,a8) 2 0.686 0.6877
+cifar_thrifty QAT 4-bit w + 8-bit act 0 0.5752 0.5782
+cifar_thrifty QAT 4-bit w + 8-bit act 1 0.558 0.5521
+cifar_thrifty QAT 4-bit w + 8-bit act 2 0.5626 0.5709
+cifar_thrifty KD 8-bit (w8,a8) 0 0.6548 0.6546
+cifar_thrifty KD 8-bit (w8,a8) 1 0.6676 0.6716
+cifar_thrifty KD 8-bit (w8,a8) 2 0.675 0.6706
+cifar_thrifty KD 4-bit w + 8-bit act 0 0.5498 0.5414
+cifar_thrifty KD 4-bit w + 8-bit act 1 0.5772 0.5777
+cifar_thrifty KD 4-bit w + 8-bit act 2 0.5652 0.5596
+                            median     min     max
+method config                                     
+KD     4-bit w + 8-bit act  0.5596  0.5414  0.5777
+       8-bit (w8,a8)        0.6706  0.6546  0.6716
+QAT    32-bit               0.6757  0.6567  0.6806
+       4-bit w + 8-bit act  0.5709  0.5521  0.5782
+       8-bit (w8,a8)        0.6606  0.6595  0.6877
+<IPython.core.display.Javascript object><IPython.core.display.Javascript object>
+
+--- cell 13: import glob
+Result files: []
+
+--- cell 14: import os; print([f for f in os.listdir("/content") if f.endswith(".csv")])
+[]
+
+--- cell 16: t32, v, te = train_aug(make_thrifty, None, None, 0, data_c, epochs=100)
+32-bit improved: val 0.749 test 0.7496 | before: 0.6567 (seed 0)
+
+--- cell 17: rows = []
+8-bit 0.7514 0.747
+4-bit w 0.5984 0.591
+
+--- cell 18: from google.colab import drive; drive.mount("/content/drive")
+Mounted at /content/drive
+ERROR NameError: name 'os' is not defined
